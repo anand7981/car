@@ -1,0 +1,32 @@
+FILES TO DOWNLOAD FROM /sessions/clever-gracious-maxwell6f4346/mnt/outputs/car-rental-app/
+
+1. pom.xml
+2. src/main/java/com/carrental/config/CarRentalApplication.java
+3. src/main/java/com/carrental/config/SecurityConfig.java
+4. src/main/java/com/carrental/controller/VehicleController.java
+5. src/main/java/com/carrental/controller/BookingController.java
+6. src/main/java/com/carrental/controller/WebController.java
+7. src/main/java/com/carrental/model/Vehicle.java
+8. src/main/java/com/carrental/model/Booking.java
+9. src/main/java/com/carrental/model/User.java
+10. src/main/java/com/carrental/dto/VehicleDTO.java
+11. src/main/java/com/carrental/dto/BookingRequestDTO.java
+12. src/main/java/com/carrental/dto/BookingResponseDTO.java
+13. src/main/java/com/carrental/repository/VehicleRepository.java
+14. src/main/java/com/carrental/repository/BookingRepository.java
+15. src/main/java/com/carrental/repository/UserRepository.java
+16. src/main/java/com/carrental/service/VehicleService.java
+17. src/main/java/com/carrental/service/BookingService.java
+18. src/main/java/com/carrental/service/PricingService.java
+19. src/main/resources/application.properties
+20. src/main/resources/schema.sql
+21. src/main/resources/data.sql
+22. src/main/resources/templates/vehicles/list.html
+23. src/main/resources/templates/vehicles/view.html
+24. src/main/resources/templates/bookings/form.html
+25. src/main/resources/templates/bookings/success.html
+26. Dockerfile
+27. docker-compose.yml
+28. README.md
+29. DEPLOYMENT_GUIDE.md
+30. BUILD_INSTRUCTIONS.md
