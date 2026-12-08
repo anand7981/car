@@ -56,7 +56,7 @@
         <div class="step-indicator">
             <div class="step active">Select Vehicle</div>
             <div class="step">Booking Details</div>
-            <div class="step">Review & Confirm</div>
+            <div class="step">Review &amp; Confirm</div>
         </div>
 
         <div class="card">
@@ -66,6 +66,7 @@
                 </h5>
             </div>
             <div class="card-body">
+                <div class="alert alert-danger" th:if="${error != null}" th:text="${error}"></div>
                 <form th:action="@{/booking/new(vehicleId=${vehicle.id})}" method="post" id="bookingForm">
                     <input type="hidden" name="vehicleId" th:value="${vehicle.id}" />
                     
@@ -116,11 +117,11 @@
                     <h6>Ride Details</h6>
                     <div class="row mb-3">
                         <div class="col-md-6">
-                            <label class="form-label">Pickup Date & Time *</label>
+                            <label class="form-label">Pickup Date &amp; Time *</label>
                             <input type="datetime-local" name="pickupDateTime" class="form-control" required>
                         </div>
                         <div class="col-md-6">
-                            <label class="form-label">Drop Date & Time *</label>
+                            <label class="form-label">Drop Date &amp; Time *</label>
                             <input type="datetime-local" name="dropDateTime" class="form-control" required>
                         </div>
                     </div>
@@ -137,7 +138,7 @@
                     <h6>Deposit Information</h6>
                     <div class="alert alert-warning">
                         <strong>Security Deposit: ₹3,000</strong><br>
-                        Deposit can be paid in Cash OR via Bike (with Owner's RC & Aadhar)
+                        Deposit can be paid in Cash OR via Bike (with Owner's RC &amp; Aadhar)
                     </div>
                     
                     <div class="form-check mb-3">

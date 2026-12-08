@@ -31,6 +31,8 @@ public class WebController {
         List<VehicleDTO> vehicles = vehicleService.getAllAvailableVehicles();
         model.addAttribute("vehicles", vehicles);
         model.addAttribute("bookingRequest", new BookingRequestDTO());
+        model.addAttribute("search", null);
+        model.addAttribute("type", null);
         return "vehicles/list";
     }
     
@@ -48,6 +50,8 @@ public class WebController {
         }
         model.addAttribute("vehicles", vehicles);
         model.addAttribute("vehiclesList", vehicles);
+        model.addAttribute("search", search);
+        model.addAttribute("type", type);
         return "vehicles/list";
     }
     
@@ -57,7 +61,6 @@ public class WebController {
                 .map(vehicle -> {
                     model.addAttribute("vehicle", vehicle);
                     model.addAttribute("bookingRequest", new BookingRequestDTO());
-                    model.addAttribute("bookingRequest.vehicleId", vehicle.getId());
                     return "vehicles/view";
                 })
                 .orElse("error/404");
@@ -67,10 +70,11 @@ public class WebController {
     public String showBookingForm(@RequestParam Long vehicleId, Model model) {
         return vehicleService.getVehicleById(vehicleId)
                 .map(vehicle -> {
+                    BookingRequestDTO bookingRequest = new BookingRequestDTO();
+                    bookingRequest.setVehicleId(vehicleId);
                     model.addAttribute("vehicle", vehicle);
-                    model.addAttribute("bookingRequest", 
-                            new BookingRequestDTO().toBuilder().vehicleId(vehicleId).build());
-                    model.addAttribute("bookingTypes", 
+                    model.addAttribute("bookingRequest", bookingRequest);
+                    model.addAttribute("bookingTypes",
                             List.of("SELF_DRIVE", "WITH_DRIVER"));
                     model.addAttribute("depositTypes", 
                             List.of("CASH", "BIKE"));
@@ -81,9 +85,13 @@ public class WebController {
     
     @PostMapping("/booking/new")
     public String createBooking(@Valid @ModelAttribute("bookingRequest") BookingRequestDTO request,
-                                 BindingResult result, Model model,
-                                 @RequestParam Long vehicleId) {
-        
+                                 BindingResult result, Model model) {
+
+        Long vehicleId = request.getVehicleId();
+        if (vehicleId != null && !vehicleService.getVehicleById(vehicleId).isPresent()) {
+            return "error/404";
+        }
+
         if (result.hasErrors()) {
             return vehicleService.getVehicleById(vehicleId)
                     .map(v -> {
@@ -94,7 +102,7 @@ public class WebController {
                     })
                     .orElse("error/404");
         }
-        
+
         try {
             BookingResponseDTO booking = bookingService.createBooking(request);
             model.addAttribute("booking", booking);
@@ -105,7 +113,12 @@ public class WebController {
             model.addAttribute("bookingRequest", request);
             model.addAttribute("bookingTypes", List.of("SELF_DRIVE", "WITH_DRIVER"));
             model.addAttribute("depositTypes", List.of("CASH", "BIKE"));
-            return "bookings/form";
+            return vehicleService.getVehicleById(vehicleId)
+                    .map(v -> {
+                        model.addAttribute("vehicle", v);
+                        return "bookings/form";
+                    })
+                    .orElse("error/404");
         }
     }
     

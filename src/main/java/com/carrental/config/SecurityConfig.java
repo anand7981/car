@@ -16,19 +16,19 @@ public class SecurityConfig {
     @Bean
     public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
         http
-            .cors().and()
-            .csrf().disable()
-            .authorizeHttpRequests(authz -> authz
-                .requestMatchers("/", "/vehicles/**", "/bookings/**", "/css/**", "/js/**", "/images/**", "/h2-console/**").permitAll()
-                .anyRequest().authenticated()
+            .cors(cors -> {})
+            .csrf(csrf -> csrf.disable())
+            .authorizeHttpRequests(auth -> auth
+                .requestMatchers("/", "/vehicles/**", "/booking/**", "/bookings/**",
+                        "/api/**", "/css/**", "/js/**", "/images/**",
+                        "/h2-console/**", "/error/**", "/terms").permitAll()
+                .anyRequest().permitAll()
             )
-            .formLogin().disable()
-            .httpBasic().disable()
-            .sessionManagement().sessionCreationPolicy(SessionCreationPolicy.STATELESS);
-        
-        // Allow H2 console
-        http.headers().frameOptions().disable();
-        
+            .formLogin(form -> form.disable())
+            .httpBasic(basic -> basic.disable())
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS));
+
+        http.headers(headers -> headers.frameOptions(frame -> frame.disable()));
         return http.build();
     }
     

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="CopilotDiffPersistence">
+    <option name="pendingDiffs">
+      <map>
+        <entry key="$PROJECT_DIR$/../../../../../27f15601%5C00000000%5C0f066b01%5Coutputs%5Ccar-rental-app%5Csrc%5Cmain%5Cresources%5Capplication.properties">
+          <value>
+            <PendingDiffInfo>
+              <option name="filePath" value="$PROJECT_DIR$/../../../../../27f15601%5C00000000%5C0f066b01%5Coutputs%5Ccar-rental-app%5Csrc%5Cmain%5Cresources%5Capplication.properties" />
+              <option name="newFile" value="true" />
+              <option name="updatedContent" value="// no-op" />
+            </PendingDiffInfo>
+          </value>
+        </entry>
+      </map>
+    </option>
+  </component>
+</project>

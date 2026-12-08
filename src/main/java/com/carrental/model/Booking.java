@@ -67,7 +67,7 @@ public class Booking {
     @Column(name = "deposit_amount")
     private BigDecimal depositAmount;
     
-    @Column(name = "security Deposit_type")
+    @Column(name = "deposit_type")
     private String depositType; // CASH or BIKE
     
     @Column(name = "owner_rc_number")

@@ -30,7 +30,7 @@ public class Vehicle {
     @Column(name = "model", nullable = false)
     private String model;
     
-    @Column(name = "year")
+    @Column(name = "vehicle_year")
     private Integer year;
     
     @Column(name = "is_brand_new")

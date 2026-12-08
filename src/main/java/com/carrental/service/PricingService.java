@@ -4,6 +4,7 @@ import com.carrental.model.Vehicle;
 import org.springframework.stereotype.Service;
 import java.math.BigDecimal;
 import java.time.Duration;
+import java.time.LocalDateTime;
 
 @Service
 public class PricingService {
@@ -52,12 +53,7 @@ public class PricingService {
         
         BigDecimal totalAmount = basePrice.add(tollCharges);
         
-        return BookingPriceResult.builder()
-                .basePrice(basePrice)
-                .tollCharges(tollCharges)
-                .totalAmount(totalAmount)
-                .depositAmount(DEPOSIT_AMOUNT)
-                .build();
+        return  new BookingPriceResult(basePrice,tollCharges,totalAmount,DEPOSIT_AMOUNT);
     }
     
     /**
@@ -78,34 +74,37 @@ public class PricingService {
         
         BigDecimal totalAmount = basePrice.add(tollCharges);
         
-        return BookingPriceResult.builder()
-                .basePrice(basePrice)
-                .tollCharges(tollCharges)
-                .totalAmount(totalAmount)
-                .depositAmount(DEPOSIT_AMOUNT)
-                .build();
+        return new BookingPriceResult(basePrice,tollCharges,totalAmount,DEPOSIT_AMOUNT);
+
     }
     
     public BigDecimal getDefaultDeposit() {
         return DEPOSIT_AMOUNT;
     }
-    
+
     public static class BookingPriceResult {
         private BigDecimal basePrice;
         private BigDecimal tollCharges;
         private BigDecimal totalAmount;
         private BigDecimal depositAmount;
-        
+
+        public BookingPriceResult(BigDecimal basePrice, BigDecimal tollCharges, BigDecimal totalAmount, BigDecimal depositAmount) {
+            this.basePrice = basePrice;
+            this.tollCharges = tollCharges;
+            this.totalAmount = totalAmount;
+            this.depositAmount = depositAmount;
+        }
+
         // Getters and setters
         public BigDecimal getBasePrice() { return basePrice; }
         public void setBasePrice(BigDecimal basePrice) { this.basePrice = basePrice; }
-        
+
         public BigDecimal getTollCharges() { return tollCharges; }
         public void setTollCharges(BigDecimal tollCharges) { this.tollCharges = tollCharges; }
-        
+
         public BigDecimal getTotalAmount() { return totalAmount; }
         public void setTotalAmount(BigDecimal totalAmount) { this.totalAmount = totalAmount; }
-        
+
         public BigDecimal getDepositAmount() { return depositAmount; }
         public void setDepositAmount(BigDecimal depositAmount) { this.depositAmount = depositAmount; }
     }

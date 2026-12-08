@@ -33,6 +33,36 @@ public class BookingService {
      * before creating a booking
      */
     public BookingResponseDTO createBooking(BookingRequestDTO request) {
+        if (request == null) {
+            throw new RuntimeException("Booking details are required");
+        }
+        if (request.getVehicleId() == null) {
+            throw new RuntimeException("Vehicle is required");
+        }
+        if (request.getPickupDateTime() == null || request.getDropDateTime() == null) {
+            throw new RuntimeException("Pickup and drop dates are required");
+        }
+        if (!request.getPickupDateTime().isBefore(request.getDropDateTime())) {
+            throw new RuntimeException("Drop date must be after the pickup date");
+        }
+        if (request.getPickupDateTime().isBefore(LocalDateTime.now())) {
+            throw new RuntimeException("Pickup date cannot be in the past");
+        }
+
+        String bookingType = request.getBookingType();
+        if (bookingType == null || !("SELF_DRIVE".equalsIgnoreCase(bookingType) || "WITH_DRIVER".equalsIgnoreCase(bookingType))) {
+            throw new RuntimeException("Invalid booking type");
+        }
+        if ("WITH_DRIVER".equalsIgnoreCase(bookingType) && (request.getTotalKm() == null || request.getTotalKm() <= 0)) {
+            throw new RuntimeException("Total kilometers are required for a with-driver booking");
+        }
+        if ("BIKE".equalsIgnoreCase(request.getDepositType())) {
+            if (request.getOwnerRcNumber() == null || request.getOwnerRcNumber().isBlank()
+                    || request.getOwnerAadharNumber() == null || request.getOwnerAadharNumber().isBlank()) {
+                throw new RuntimeException("RC number and Aadhar number are required for a bike deposit");
+            }
+        }
+
         // Validate vehicle exists and is available
         Vehicle vehicle = vehicleRepository.findById(request.getVehicleId())
                 .orElseThrow(() -> new RuntimeException("Vehicle not found or not available"));
@@ -87,7 +117,8 @@ public class BookingService {
                 .bookingType(request.getBookingType())
                 .pickupDateTime(request.getPickupDateTime())
                 .dropDateTime(request.getDropDateTime())
-                .durationHours(request.getDurationHours())
+                .durationHours(request.getDurationHours() != null ? request.getDurationHours()
+                        : (int) java.time.Duration.between(request.getPickupDateTime(), request.getDropDateTime()).toHours())
                 .totalKm(request.getTotalKm())
                 .kmRange(request.getTotalKm())
                 .basePrice(priceResult.getBasePrice())

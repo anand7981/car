@@ -45,4 +45,5 @@ public class BookingRequestDTO {
     // Required if depositType is BIKE
     private String ownerRcNumber;
     private String ownerAadharNumber;
+
 }

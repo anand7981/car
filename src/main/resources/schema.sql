@@ -25,7 +25,7 @@ CREATE TABLE IF NOT EXISTS vehicles (
     vehicle_name VARCHAR(255) NOT NULL,
     brand VARCHAR(255) NOT NULL,
     model VARCHAR(255) NOT NULL,
-    year INT,
+    vehicle_year INT,
     is_brand_new BOOLEAN DEFAULT FALSE,
     vehicle_type VARCHAR(100) NOT NULL,
     seating_capacity INT,

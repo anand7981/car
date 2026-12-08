@@ -1,5 +1,5 @@
 -- Insert sample vehicles
-INSERT INTO vehicles (vehicle_name, brand, model, year, is_brand_new, vehicle_type, seating_capacity, 
+INSERT INTO vehicles (vehicle_name, brand, model, vehicle_year, is_brand_new, vehicle_type, seating_capacity, 
                        fuel_type, transmission, daily_rate, twelve_hour_rate, twenty_four_hour_rate,
                        driver_per_km_rate, deposit_amount, available, image_url, description, created_at, updated_at)
 VALUES 

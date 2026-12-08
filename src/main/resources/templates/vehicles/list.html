@@ -89,12 +89,12 @@
                             <span class="badge" th:classappend="${vehicle.isBrandNew ? 'badge-brand-new' : 'badge-secondary'}">
                                 <span th:text="${vehicle.isBrandNew ? 'Brand New' : 'Used'}"></span>
                             </span>
-                            <span class="badge bg-light text-dark" th:text="${'₹' + vehicle.dailyRate} / day"></span>
+                            <span class="badge bg-light text-dark" th:text="${'₹' + vehicle.dailyRate + ' / day'}">₹3,400 / day</span>
                         </div>
                         
                         <div class="mt-auto">
                             <a th:href="@{/vehicles/{id}(id=${vehicle.id})}" class="btn btn-primary w-100">
-                                View Details & Book
+                                View Details &amp; Book
                             </a>
                         </div>
                     </div>
